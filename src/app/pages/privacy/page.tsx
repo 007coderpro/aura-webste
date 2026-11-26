@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <div className="mx-auto max-w-3xl text-base leading-7 text-gray-300">
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">AuraVPN Privacy Policy</h1>
         <p className="mt-6 text-xl leading-8 font-semibold text-white">
-          Effective November 24, 2026
+          Effective November 26, 2026
         </p>
         
         <div className="mt-10 space-y-8">
@@ -84,7 +84,10 @@ export default function PrivacyPage() {
           <section>
             <h2 id="how-people-find-aura" className="text-2xl font-bold text-white mb-4 scroll-mt-24">How people find Aura</h2>
             <p className="mb-4">
-              Aura shows no ads in the app. If you allow tracking on iOS, AudienceLab uses device identifiers, device settings, and app activity. This helps us understand which ads led people to install Aura. With the same permission, we share a device identifier with RevenueCat to connect those installs with subscriptions.
+              On iOS, if you have already allowed tracking in Apple’s settings, Geeklab’s AudienceLab starts when Aura opens. If you give permission while using Aura, measurement starts then. AudienceLab receives Apple’s identifier for Aura’s vendor, device and operating system details, screen dimensions, and app activity such as session and return visits. We use this information to understand which campaigns lead to installs. With the same permission, Aura shares the vendor identifier with RevenueCat to connect installs with subscriptions.
+            </p>
+            <p className="mb-4">
+              On Android, AudienceLab starts when Aura opens. It measures app sessions and return visits, and Aura shares AudienceLab’s device identifier with RevenueCat to measure subscriptions from those installs.
             </p>
             <p>
               You can use the VPN either way. To change your choice on your iPhone, go to Settings → Privacy &amp; Security → Tracking.
@@ -121,7 +124,7 @@ export default function PrivacyPage() {
                 <strong className="text-white">Google Firebase</strong> handles optional app analytics. It stores analytics data encrypted in the US.
               </li>
               <li>
-                <strong className="text-white">AudienceLab and RevenueCat</strong> receive campaign measurement data only if you allow tracking on iOS. See <a href="#how-people-find-aura" className="text-blue-400 hover:text-blue-300">How people find Aura</a> for what each receives.
+                <strong className="text-white">AudienceLab and RevenueCat</strong> receive campaign measurement data on Android and, if you allow tracking, on iOS. See <a href="#how-people-find-aura" className="text-blue-400 hover:text-blue-300">How people find Aura</a> for what each receives.
               </li>
             </ul>
             <p>
