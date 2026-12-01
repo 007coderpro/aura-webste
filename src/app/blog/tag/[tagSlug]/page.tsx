@@ -17,7 +17,6 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
   const tag = taxonomy.tags.find((item) => item.slug === tagSlug);
 
   return {
-    robots: { index: false, follow: true },
     title: `${tag?.name ?? "Blog tag"} - Aura VPN Blog`,
     description: `Aura VPN articles tagged ${tag?.name ?? tagSlug}.`,
     alternates: {
