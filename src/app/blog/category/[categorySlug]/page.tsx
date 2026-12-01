@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const category = taxonomy.categories.find((item) => item.slug === categorySlug);
 
   return {
+    robots: { index: false, follow: true },
     title: `${category?.name ?? "Blog category"} - Aura VPN Blog`,
     description: `Aura VPN articles in ${category?.name ?? "this category"}.`,
     alternates: {

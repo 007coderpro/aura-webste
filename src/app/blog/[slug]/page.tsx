@@ -126,7 +126,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <p className="mt-4 text-sm text-gray-400">
           By <span className="font-medium text-gray-200">{post.author_name}</span>
           <span className="text-gray-600" aria-hidden="true"> / </span>
-          <span>Aura VPN privacy and security team</span>
+          <Link href="/pages/about" className="underline underline-offset-4 hover:text-white">About this publication</Link>
         </p>
 
         {post.cover_image_url && (
@@ -196,6 +196,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           className="mt-10 max-w-none space-y-5 text-base leading-8 text-gray-200 [&_a]:text-blue-200 [&_a]:underline [&_code]:rounded [&_code]:bg-white/10 [&_code]:px-1.5 [&_h2]:pt-6 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-white [&_h3]:pt-4 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-white [&_img]:rounded-xl [&_img]:border [&_img]:border-white/10 [&_img]:object-cover [&_li]:ml-5 [&_ol]:list-decimal [&_p]:text-gray-200 [&_strong]:text-white [&_ul]:list-disc"
           dangerouslySetInnerHTML={{ __html: markdownToHtml(post.content) }}
         />
+
+        <aside className="mt-10 border-t border-white/10 pt-6 text-sm leading-7 text-gray-300">
+          Published on the Aura VPN product website. Product recommendations here have a commercial connection to Aura VPN.
+          {" "}<Link href="/pages/about#corrections" className="text-blue-200 underline">Report an error or outdated instruction</Link>.
+        </aside>
 
         {showCta && (
           <section className="mt-12 rounded-lg border border-blue-300/20 bg-blue-500/10 p-6">

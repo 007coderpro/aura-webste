@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: AuthorPageProps): Promise<Met
   const author = taxonomy.authors.find((item) => item.slug === authorSlug);
 
   return {
+    robots: { index: false, follow: true },
     title: `${author?.name ?? "Aura VPN author"} - Aura VPN Blog`,
     description: `Aura VPN articles by ${author?.name ?? "this author"}.`,
     alternates: {

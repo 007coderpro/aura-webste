@@ -35,6 +35,9 @@ export default function Navbar() {
               <Link href="/pages/contact" className="border-transparent text-gray-300 hover:border-blue-400 hover:text-white inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
                 Contact
               </Link>
+              <Link href="/support" className="border-transparent text-gray-300 hover:border-blue-400 hover:text-white inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                Help
+              </Link>
             </div>
           </div>
           <div className="ml-auto flex items-center gap-3">
@@ -45,9 +48,11 @@ export default function Navbar() {
             </DownloadLink>
             <button
               onClick={() => setIsOpen(!isOpen)}
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
               className="-mr-2 inline-flex items-center justify-center p-2 rounded-md text-gray-300 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500 sm:hidden"
             >
-              <span className="sr-only">Open main menu</span>
+              <span className="sr-only">{isOpen ? "Close main menu" : "Open main menu"}</span>
               {isOpen ? <X className="block h-6 w-6" /> : <Menu className="block h-6 w-6" />}
             </button>
           </div>
@@ -55,7 +60,7 @@ export default function Navbar() {
       </div>
 
       {isOpen && (
-        <div className="sm:hidden">
+        <div id="mobile-navigation" className="sm:hidden" onClick={() => setIsOpen(false)}>
           <div className="pt-2 pb-3 space-y-1">
             <Link href="/" className="bg-white/10 border-blue-500 text-white block pl-3 pr-4 py-2 border-l-4 text-base font-medium">
               Home
@@ -65,6 +70,9 @@ export default function Navbar() {
             </Link>
             <Link href="/pages/contact" className="border-transparent text-gray-300 hover:bg-white/5 hover:border-gray-300 hover:text-white block pl-3 pr-4 py-2 border-l-4 text-base font-medium">
               Contact
+            </Link>
+            <Link href="/support" className="border-transparent text-gray-300 hover:bg-white/5 hover:border-gray-300 hover:text-white block pl-3 pr-4 py-2 border-l-4 text-base font-medium">
+              Help
             </Link>
           </div>
         </div>

@@ -13,7 +13,7 @@ type BlogPageProps = {
   }>;
 };
 
-export const metadata: Metadata = {
+const blogMetadata: Metadata = {
   title: "Aura VPN Blog - Privacy, Security, and VPN Guides",
   description:
     "VPN setup guides, privacy explainers, streaming access tips, and security advice from Aura VPN.",
@@ -28,6 +28,15 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata({ searchParams }: BlogPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const isFiltered = Boolean(params?.q || params?.category || params?.tag);
+  return {
+    ...blogMetadata,
+    robots: isFiltered ? { index: false, follow: true } : { index: true, follow: true },
+  };
+}
 
 export default async function BlogPage({ searchParams }: BlogPageProps) {
   const params = await searchParams;
@@ -50,7 +59,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       />
       <BlogAnalytics slug="blog-index" />
       <BlogIndex
-        title="VPN guides built for search and real users."
+        title="Practical help for your VPN connection."
         description="Learn how to browse privately, secure public Wi-Fi, stream safely, and get more from Aura VPN on every device."
         posts={posts}
         categories={taxonomy.categories}

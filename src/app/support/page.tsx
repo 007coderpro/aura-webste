@@ -1,10 +1,11 @@
 import Link from "next/link";
+import ConnectionTroubleshooter from "@/components/ConnectionTroubleshooter";
 import { storeUrls } from "@/lib/downloads";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { siteUrl } from "@/lib/supabase";
 
 const title = "Aura VPN Help Center";
-const description = "Find official Aura VPN downloads, check device and router compatibility, and troubleshoot slow streaming or a dropped connection.";
+const description = "Build a troubleshooting plan for a slow or dropped VPN connection, find official Aura VPN downloads, and check device compatibility.";
 export const metadata = pageMetadata("/support", title, description);
 
 const questions = [
@@ -84,10 +85,12 @@ export default function SupportPage() {
         Find the app for your device or get help with your VPN connection.
       </p>
       <nav aria-label="Help topics" className="my-8 grid gap-2 border-y border-white/15 py-6">
+        <a href="#troubleshooter" className="w-fit text-blue-300 hover:underline">Get a connection troubleshooting plan</a>
         {questions.map(({ id, question }) => (
           <a key={id} href={`#${id}`} className="w-fit text-blue-300 hover:underline">{question}</a>
         ))}
       </nav>
+      <ConnectionTroubleshooter />
       <div className="space-y-10">
         {questions.map(({ id, question, answer, links }) => (
           <section key={id} id={id} className="scroll-mt-24" aria-labelledby={`${id}-heading`}>

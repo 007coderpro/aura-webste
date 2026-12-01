@@ -32,6 +32,10 @@ export default function BlogIndex({ title, description, posts, categories, tags,
           <div className="max-w-3xl">
             <h1 className="text-4xl font-bold tracking-normal text-white sm:text-5xl">{title}</h1>
             <p className="mt-5 text-base leading-8 text-gray-300 sm:text-lg">{description}</p>
+            <p className="mt-3 text-sm leading-7 text-gray-400">
+              Published by Aura VPN. <Link href="/pages/about" className="text-blue-200 underline">About this publication</Link>
+              {" · "}<Link href="/support#troubleshooter" className="text-blue-200 underline">Troubleshoot a connection</Link>
+            </p>
           </div>
 
           <form action="/blog" className="rounded-lg border border-white/10 bg-white/5 p-4">
@@ -73,6 +77,7 @@ export default function BlogIndex({ title, description, posts, categories, tags,
         {posts.length === 0 ? (
           <div className="mt-12 rounded-lg border border-white/10 bg-white/5 p-8 text-gray-300">
             No published articles match this view yet.
+            <p className="mt-3"><Link href="/blog" className="text-blue-200 underline">Browse all guides</Link> or <Link href="/support" className="text-blue-200 underline">visit the help center</Link>.</p>
           </div>
         ) : (
           <div className="mt-12 grid gap-5 md:grid-cols-2">
